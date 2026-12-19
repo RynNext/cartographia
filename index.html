@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Command — Генератор карт для ВПИ / RP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap"
+  />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+  <div id="app-root" class="app-root">
+    <!-- Зона 1: Бесконечный холст 100vw × 100vh -->
+    <canvas id="map-canvas" class="map-canvas"></canvas>
+
+    <!-- Зона 2: Верхняя плавающая панель -->
+    <header id="top-bar" class="glass-panel top-bar"></header>
+
+    <!-- Баннер выхода из режима фокуса на державе -->
+    <div id="focus-banner" class="focus-banner hidden"></div>
+
+    <!-- Зона 3: Левая вертикальная панель инструментов -->
+    <aside id="left-toolbar" class="glass-panel left-toolbar"></aside>
+
+    <!-- Плавающая суб-панель параметров активного инструмента -->
+    <div id="tool-options-bar" class="glass-panel tool-options-bar hidden"></div>
+
+    <!-- Выдвижная панель управления державами (клавиша N) -->
+    <section id="nations-panel" class="glass-panel nations-panel hidden"></section>
+
+    <!-- Зона 4: Правая контекстная панель инспектора и панель генератора мира -->
+    <aside id="right-inspector" class="glass-panel right-inspector hidden"></aside>
+    <aside id="generator-panel" class="glass-panel generator-panel hidden"></aside>
+
+    <!-- Всплывающая подсказка маркеров и уведомления -->
+    <div id="map-tooltip" class="map-tooltip hidden"></div>
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Предупреждение при открытии через file:// (CORS блокирует ES-модули) -->
+    <div id="protocol-warning" class="glass-panel protocol-warning hidden">
+      <h2>Требуется локальный сервер</h2>
+      <p>Браузер блокирует ES-модули при открытии <code>index.html</code> напрямую через протокол <code>file://</code>.</p>
+      <p>Запустите <code>start-server.bat</code> в папке проекта — браузер откроется автоматически по адресу:</p>
+      <span class="protocol-warning__cmd">http://localhost:8080/</span>
+    </div>
+
+    <!-- Скрытый input для импорта JSON -->
+    <input id="json-file-input" type="file" accept=".json,application/json" class="sr-only" />
+  </div>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('protocol-warning')?.classList.remove('hidden');
+    }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

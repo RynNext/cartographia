@@ -1,0 +1,297 @@
+/* Базовый сброс и глобальные стили документа */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --topbar-actual-height: var(--topbar-height);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Служебные классы видимости */
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Корневой контейнер и бесконечный холст */
+.app-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+
+.map-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: var(--z-canvas);
+}
+
+/* Общий стиль стеклянных плавающих панелей */
+.glass-panel {
+  background: var(--bg-panel);
+  backdrop-filter: var(--blur-panel);
+  -webkit-backdrop-filter: var(--blur-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Зона 2: Верхняя плавающая панель (Top Bar) — адаптивная без обрезания */
+.top-bar {
+  position: fixed;
+  top: var(--gap-edge);
+  left: var(--gap-edge);
+  right: var(--gap-edge);
+  min-height: var(--topbar-height);
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  row-gap: 6px;
+  column-gap: 8px;
+  flex-wrap: wrap;
+  z-index: var(--z-panels);
+}
+
+.top-bar__left,
+.top-bar__center,
+.top-bar__right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.top-bar .project-title-input {
+  width: clamp(134px, 12.5vw, 174px);
+}
+
+@media (max-width: 1560px) {
+  .top-bar {
+    padding: 6px 8px;
+    column-gap: 5px;
+  }
+
+  .top-bar__left,
+  .top-bar__center,
+  .top-bar__right {
+    gap: 4px;
+  }
+
+  .top-bar .btn,
+  .top-bar .segmented__btn {
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .top-bar .btn--icon {
+    width: 25px;
+    padding: 0;
+  }
+
+  .top-bar .turn-control__label {
+    min-width: 44px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 1340px) {
+  .top-bar .project-title-input {
+    width: 126px;
+    font-size: 12px;
+  }
+
+  .top-bar .btn,
+  .top-bar .segmented__btn {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}
+
+/* Баннер выхода из режима фокуса на державе */
+.focus-banner {
+  position: fixed;
+  top: calc(var(--topbar-actual-height) + var(--gap-edge) * 2);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 12px;
+  white-space: nowrap;
+  background: var(--bg-panel);
+  backdrop-filter: var(--blur-panel);
+  -webkit-backdrop-filter: var(--blur-panel);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  z-index: var(--z-focus-banner);
+}
+
+/* Зона 3: Левая вертикальная панель инструментов */
+.left-toolbar {
+  position: fixed;
+  top: calc(var(--topbar-actual-height) + var(--gap-edge) * 2);
+  left: var(--gap-edge);
+  width: var(--toolbar-width);
+  padding: 7px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: var(--z-panels);
+}
+
+/* Плавающая суб-панель параметров активного инструмента */
+.tool-options-bar {
+  position: fixed;
+  top: calc(var(--topbar-actual-height) + var(--gap-edge) * 2);
+  left: calc(var(--toolbar-width) + var(--gap-edge) * 2);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: calc(100vw - var(--toolbar-width) - var(--inspector-width) - var(--gap-edge) * 5);
+  z-index: var(--z-panels);
+}
+
+/* Выдвижная панель управления державами (N) */
+.nations-panel {
+  position: fixed;
+  top: calc(var(--topbar-actual-height) + var(--gap-edge) * 2);
+  left: calc(var(--toolbar-width) + var(--gap-edge) * 2);
+  width: 310px;
+  max-height: calc(100vh - var(--topbar-actual-height) - var(--gap-edge) * 3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: var(--z-drawer);
+}
+
+/* Зона 4: Правая контекстная панель инспектора и панель генератора мира */
+.right-inspector,
+.generator-panel {
+  position: fixed;
+  top: calc(var(--topbar-actual-height) + var(--gap-edge) * 2);
+  right: var(--gap-edge);
+  width: var(--inspector-width);
+  max-height: calc(100vh - var(--topbar-actual-height) - var(--gap-edge) * 3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: var(--z-panels);
+}
+
+.generator-panel {
+  z-index: var(--z-drawer);
+}
+
+/* Всплывающая подсказка маркеров и городов */
+.map-tooltip {
+  position: fixed;
+  max-width: 260px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel-solid);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+  pointer-events: none;
+  z-index: var(--z-tooltip);
+}
+
+/* Контейнер системных уведомлений (Toast) */
+.toast-container {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: var(--z-toast);
+}
+
+/* Предупреждение при открытии напрямую через file:// */
+.protocol-warning {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 460px;
+  padding: 18px 20px;
+  z-index: var(--z-toast);
+  text-align: left;
+  user-select: text;
+}
+
+.protocol-warning h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--accent-gold);
+}
+
+.protocol-warning p {
+  margin: 0 0 8px;
+  color: var(--text-secondary);
+}
+
+.protocol-warning code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.protocol-warning__cmd {
+  display: block;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-primary);
+}

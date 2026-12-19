@@ -1,0 +1,68 @@
+:root {
+  /* Фон и поверхности (угольно-янтарная палитра) */
+  --bg-canvas: #120f0d;
+  --bg-panel-primary: #1a1614;
+  --bg-panel-secondary: #241e1b;
+  --bg-panel: rgba(26, 22, 20, 0.86);
+  --bg-panel-solid: #1a1614;
+  --bg-elevated: rgba(36, 30, 27, 0.92);
+  --bg-card: rgba(36, 30, 27, 0.72);
+  --bg-hover: rgba(230, 126, 34, 0.16);
+  --bg-input: rgba(18, 15, 13, 0.82);
+
+  /* Границы и разделители */
+  --border-subtle: #3d322c;
+  --border-strong: #54453d;
+  --border-accent: #e67e22;
+  --border-danger: rgba(224, 90, 71, 0.55);
+  --border-swatch: rgba(243, 236, 225, 0.28);
+
+  /* Текст */
+  --text-primary: #f3ece1;
+  --text-secondary: #a8998c;
+  --text-muted: #7d6f64;
+  --text-accent: #fff5e6;
+  --text-danger: #ffd2cc;
+
+  /* Акценты */
+  --accent-primary: #e67e22;
+  --accent-primary-hover: #f39c12;
+  --accent-primary-soft: rgba(230, 126, 34, 0.22);
+  --accent-primary-hover-soft: rgba(243, 156, 18, 0.34);
+  --accent-gold: #f39c12;
+  --accent-danger: #e05a47;
+  --accent-danger-soft: rgba(224, 90, 71, 0.18);
+  --accent-danger-hover-soft: rgba(224, 90, 71, 0.32);
+  --accent-success: #52b788;
+  --scrollbar-thumb: rgba(168, 153, 140, 0.32);
+
+  /* Эффекты */
+  --blur-panel: blur(14px);
+  --shadow-panel: 0 12px 32px rgba(8, 6, 5, 0.62);
+  --shadow-sm: 0 4px 12px rgba(8, 6, 5, 0.45);
+
+  /* Геометрия и отступы */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --topbar-height: 52px;
+  --toolbar-width: 56px;
+  --inspector-width: 320px;
+  --gap-edge: 12px;
+
+  /* Типографика */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Анимации */
+  --transition-fast: 140ms ease;
+  --transition-panel: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Слои z-index */
+  --z-canvas: 1;
+  --z-panels: 20;
+  --z-drawer: 25;
+  --z-focus-banner: 30;
+  --z-tooltip: 40;
+  --z-toast: 50;
+}
